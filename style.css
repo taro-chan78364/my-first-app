@@ -1,0 +1,129 @@
+:root {
+    color-scheme: light;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: #dff3ff;
+    color: #16324f;
+}
+
+.game-shell {
+    width: min(960px, 100%);
+    padding: 16px;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.game-header h1 {
+    margin: 0;
+    font-size: clamp(20px, 4vw, 32px);
+}
+
+.status {
+    display: flex;
+    gap: 16px;
+    font-weight: 700;
+}
+
+.canvas-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #16324f;
+    border-radius: 10px;
+    background: #78c8ef;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+    background: rgb(22 50 79 / 55%);
+    color: #fff;
+    text-align: center;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay p {
+    margin: 0;
+    font-size: clamp(24px, 6vw, 48px);
+    font-weight: 800;
+}
+
+.overlay button,
+.control-button {
+    border: 0;
+    border-radius: 8px;
+    background: #ffcd4a;
+    color: #16324f;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c78b21;
+}
+
+.overlay button {
+    min-width: 180px;
+    padding: 12px 24px;
+    font-size: 18px;
+}
+
+.controls {
+    display: none;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.control-button {
+    min-height: 56px;
+    touch-action: none;
+    user-select: none;
+}
+
+.control-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #c78b21;
+}
+
+.help {
+    margin: 10px 0 0;
+    text-align: center;
+    color: #52667a;
+    font-size: 14px;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .controls {
+        display: grid;
+    }
+
+    .help {
+        display: none;
+    }
+}

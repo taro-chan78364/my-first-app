@@ -1,11 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sky Sprint</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   ようこそヤマダのページへ！ 
+    <main class="game-shell">
+        <header class="game-header">
+            <h1>Sky Sprint</h1>
+            <div class="status" aria-live="polite">
+                <span>ライフ: <strong id="lives">3</strong></span>
+                <span>スコア: <strong id="score">0</strong></span>
+            </div>
+        </header>
+
+        <div class="canvas-wrap">
+            <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム"></canvas>
+            <div id="overlay" class="overlay">
+                <p id="message">ゴールを目指そう！</p>
+                <button id="start-button" type="button">ゲーム開始</button>
+            </div>
+        </div>
+
+        <div class="controls" aria-label="ゲーム操作">
+            <button class="control-button" id="left-button" type="button" aria-label="左へ移動">◀</button>
+            <button class="control-button" id="jump-button" type="button" aria-label="ジャンプ">ジャンプ</button>
+            <button class="control-button" id="right-button" type="button" aria-label="右へ移動">▶</button>
+        </div>
+
+        <p class="help">操作: ← / → または A / D、ジャンプ: スペース / ↑</p>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
